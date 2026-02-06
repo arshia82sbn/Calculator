@@ -1,117 +1,88 @@
-# 🧮 CTk Calculator with History (Python GUI Project)
+# 🧮 Modern CTk Calculator
 
-This project is a modern and stylish calculator built using `CustomTkinter`, featuring:
+A professionally refactored, robust, and secure calculator built with `CustomTkinter` and `SQLite`.
 
-- A clean graphical interface 🖥️
-- History logging of calculations 📜
-- Data storage using SQLite 🗃️
-- Support for basic arithmetic operations ➕➖✖️➗
+## ✨ Features
 
----
-
-## 📌 Features
-
-- Real-time equation input
-- Dark mode theme
-- Evaluation of expressions (e.g., `7 + 3`, `8 * 4`, `9 % 2`, etc.)
-- Automatic database logging with timestamp
-- View recent 50 history entries in a separate window
-
----
-
-## 🗃️ Tech Stack
-
-- **CustomTkinter**: Modern GUI components
-- **SQLite3**: Embedded database for history
-- **Pillow (PIL)**: Image support for custom icon
-- **Python built-in libraries**: `os`, `datetime`
-
----
+- **Modern UI**: Clean, responsive layout using `CustomTkinter` grid system.
+- **Safe Evaluation**: AST-based expression parser (no `eval()` usage).
+- **Persistent History**: SQLite database with context managers and parameterized queries.
+- **Keyboard Support**: Full binding for digits, operators, Enter, Backspace, and Escape.
+- **CSV Export**: Export your calculation history to CSV.
+- **Robust Error Handling**: Graceful handling of invalid expressions and division by zero.
+- **Clean Architecture**: Clear separation of concerns between UI, Logic, and Persistence layers.
 
 ## 📂 Project Structure
 
 ```
-calculator-app/
-├── calculator.py         # Main app file
-├── logo.png              # Icon image for the GUI window
-├── calculator.db         # SQLite database for storing history (auto-created)
-├── README.md             # This file
-├── requirements.txt      # Library dependencies
+/repo-root
+├─ assets/              # Static assets (logo, etc.)
+├─ docs/                # Documentation
+├─ scripts/             # Utility scripts (run_local.sh)
+├─ src/
+│  └─ calculator_app/
+│     ├─ __init__.py
+│     ├─ main.py         # Entrypoint
+│     ├─ ui.py           # UI Layer (CustomTkinter)
+│     ├─ evaluator.py    # Logic Layer (Safe AST parser)
+│     ├─ persistence.py  # Data Layer (SQLite)
+│     ├─ config.py       # Configuration & Constants
+│     └─ utils.py        # Helpers
+├─ tests/               # Unit tests
+├─ pyproject.toml       # Project metadata & dependencies
+└─ README.md
 ```
 
----
+## 🚀 Getting Started
 
-## 🧠 How It Works
+### Prerequisites
 
-1. Launches a **CustomTkinter window** with styled buttons
-2. Users input expressions by clicking buttons
-3. Pressing "=`" evaluates the expression using `eval()\`
-4. Results along with the operands and operation are saved to SQLite
-5. Clicking the **History** button opens a new window displaying the last 50 calculations
+- Python 3.9+
 
----
+### Installation
 
-## 💡 Functions
+1. Clone the repository.
+2. (Optional) Create and activate a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+3. Install the package in editable mode with development dependencies:
+   ```bash
+   pip install -e ".[dev]"
+   ```
 
-### `show(value)`
+### Running the App
 
-Adds the selected character to the current expression.
-
-### `clear()`
-
-Clears the entire input field and resets to "0".
-
-### `toggle_sign()`
-
-Toggles the sign of the current number (positive/negative).
-
-### `solve()`
-
-Parses the expression, calculates the result using `eval`, and stores the operation in the database.
-
-### `history_window()`
-
-Opens a `CTkToplevel` window and loads the latest 50 calculations from SQLite.
-
-### `save_history(operand1, operation, operand2, result)`
-
-Inserts a new record into the `history` table with timestamp.
-
----
-
-## 📝 Example History Entry
-
-```
-[2025-07-15 12:20:45]: 8 * 5 = 40.0
-[2025-07-15 12:21:10]: 12 / 4 = 3.0
-```
-
----
-
-## ✅ Prerequisites
-
-- Python 3.9 or higher
-- Tkinter pre-installed
-
----
-
+You can run the app using the provided script:
 ```bash
-📃 Requirements.txt
+./scripts/run_local.sh
+```
+Or directly via python:
+```bash
+python -m src.calculator_app.main
 ```
 
-Below is the required `requirements.txt`:
+## 🧪 Testing & Quality
 
+### Running Tests
+```bash
+pytest
 ```
-customtkinter==5.2.1
-pillow==10.3.0
+
+### Linting & Formatting
+```bash
+ruff check .
+black .
 ```
 
-SQLite and other libraries (`os`, `datetime`) are built-in with Python.
+## 🧠 Design Decisions
 
----
+- **Percentage (`%`)**: Implemented as a unary operator that divides the preceding number by 100 (e.g., `10%` becomes `0.1`).
+- **Arithmetic**: Uses standard Python float arithmetic. `Decimal` was considered but float is standard for general-purpose calculators.
+- **Safe Evaluation**: Used Python's `ast` module to parse expressions into a tree and evaluate only supported nodes (BinOp, UnaryOp, Constant). This completely avoids the security risks of `eval()`.
+- **UI Layout**: Migrated from absolute `.place()` positioning to a flexible `.grid()` system for better maintainability and responsiveness.
 
-## 📸 Videos
+## 📜 License
 
-![Calcutor](demo.gif)
-
----
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

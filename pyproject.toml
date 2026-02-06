@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calculator_app"
+version = "0.1.0"
+description = "A modern calculator app with CustomTkinter and SQLite history"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "customtkinter==5.2.1",
+    "pillow==10.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1.0",
+    "black>=23.0",
+    "mypy>=1.0",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.black]
+line-length = 88
+
+[tool.setuptools.packages.find]
+where = ["src"]
