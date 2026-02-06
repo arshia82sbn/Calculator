@@ -27,16 +27,12 @@ class Persistence:
         with closing(self._get_connection()) as conn:
             with conn:
                 # Ensuring the schema matches the requirements
-                conn.execute("""
-                    CREATE TABLE IF NOT EXISTS history (
-                        id INTEGER PRIMARY KEY AUTOINCREMENT,
-                        operand1 REAL,
-                        operation TEXT,
-                        operand2 REAL,
-                        result REAL,
-                        timestamp TEXT
-                    )
-                """)
+                conn.execute(
+                    "CREATE TABLE IF NOT EXISTS history ("
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    "operand1 REAL, operation TEXT, operand2 REAL, "
+                    "result REAL, timestamp TEXT)"
+                )
 
     def save_history(
         self,
@@ -52,23 +48,21 @@ class Persistence:
 
         with closing(self._get_connection()) as conn:
             with conn:
-                conn.execute(
-                    """
-                    INSERT INTO history
-                    (operand1, operation, operand2, result, timestamp)
-                    VALUES (?, ?, ?, ?, ?)
-                """,
-                    (operand1, operation, operand2, result, timestamp),
+                query = (
+                    "INSERT INTO history "
+                    "(operand1, operation, operand2, result, timestamp) "
+                    "VALUES (?, ?, ?, ?, ?)"
                 )
+                conn.execute(query, (operand1, operation, operand2, result, timestamp))
 
     def get_history(self, limit: int = 50) -> List[Dict[str, Any]]:
         """Retrieves calculation history."""
         with closing(self._get_connection()) as conn:
-            cursor = conn.execute(
-                """SELECT operand1, operation, operand2, result, timestamp
-                   FROM history ORDER BY id DESC LIMIT ?""",
-                (limit,),
+            query = (
+                "SELECT operand1, operation, operand2, result, timestamp "
+                "FROM history ORDER BY id DESC LIMIT ?"
             )
+            cursor = conn.execute(query, (limit,))
             return [dict(row) for row in cursor.fetchall()]
 
     def export_to_csv(self, filepath: str) -> bool:
